@@ -322,7 +322,6 @@
   // ——— Engagements sous l'accueil ———
   $("#trust").innerHTML = [
     ["70 ml ou 15 ml", "Testez avant d'adopter"],
-    ["Conseil personnalisé", CONFIG.delaiReponse, "délai de réponse"],
     ["Livraison", CONFIG.livraison, "livraison"],
     ["Paiement", CONFIG.paiement, "paiement"]
   ].map(([t, v, manque]) => '<li><strong>' + t + '</strong><span>' + (v ? echapper(v) : aCompleter(manque)) + '</span></li>').join("");
