@@ -83,16 +83,16 @@ const INSPIRATIONS = {
   "026W": "Flower · Kenzo", "027W": "Trésor · Lancôme", "028W": "Angel · Thierry Mugler", "029W": "L'Eau d'Issey · Issey Miyake", "039W": "Miss Dior Chérie · Dior",
   "040W": "Hypnôse · Lancôme", "153W": "Chloé · Chloé", "042W": "La Vie est Belle · Lancôme", "154W": "Love Chloé · Chloé", "047W": "Crystal Noir · Versace",
   "049W": "Dolce · D&G", "051W": "Coco Mademoiselle · Chanel", "053W": "Narciso · Narciso Rodriguez", "055W": "Black Opium · YSL", "056W": "Ange ou Démon · Givenchy",
-  "057W": "Omnia Amethyste · Bvlgari", "156W": "Hugo · Hugo Boss", "064W": "Omnia Indian Garnet · Bvlgari", "067W": "Olympéa · Paco Rabanne", "070W": "The One · D&G",
+  "057W": "Omnia Amethyste · Bvlgari", "156W": "Hugo Woman · Hugo Boss", "064W": "Omnia Indian Garnet · Bvlgari", "067W": "Olympéa · Paco Rabanne", "070W": "The One · D&G",
   "071W": "Allure · Chanel", "076W": "Acqua di Gioia · Armani", "158W": "Flora · Gucci", "080W": "Sì · Armani", "081W": "Classique Essence · Jean Paul Gaultier",
   "082W": "Signorina · Ferragamo", "085W": "Chance · Chanel", "089W": "Mon Paris · YSL", "090W": "Poison Girl · Dior", "159W": "Burberry Women · Burberry",
   "096W": "Gabrielle · Chanel", "097W": "Amo · Ferragamo", "098W": "Joy · Dior", "115W": "Idôle · Lancôme", "116W": "Yes I Am · Cacharel",
   "119W": "Scandal · Jean Paul Gaultier", "120W": "La Petite Robe Noire, édition « Ma Robe Velours » · Guerlain", "121W": "L'Interdit · Givenchy", "133W": "Paradoxe · Prada",
   "145W": "Devotion · D&G", "148W": "Goddess · Burberry", "161W": "Born in Roma Intense · Valentino",
   "001M": "One Million · Paco Rabanne", "002M": "Acqua di Giò · Armani", "003M": "Fahrenheit · Dior", "004M": "The One · D&G", "150M": "Hugo · Hugo Boss",
-  "012M": "Eau Sauvage · Dior", "015M": "Roma · Laura Biagiotti", "016M": "Le Mâle · Jean Paul Gaultier", "152M": "Guilty · Gucci", "018M": "Déclaration · Cartier",
+  "012M": "Eau Sauvage · Dior", "015M": "Roma Uomo · Laura Biagiotti", "016M": "Le Mâle · Jean Paul Gaultier", "152M": "Guilty · Gucci", "018M": "Déclaration · Cartier",
   "020M": "La Nuit de l'Homme · YSL", "021M": "Light Blue · D&G", "022M": "Terre d'Hermès · Hermès", "030M": "Black XS · Paco Rabanne", "032M": "Spicebomb · Viktor & Rolf",
-  "033M": "Black Code · Armani", "037M": "Man · Bvlgari", "038M": "Bleu · Chanel", "048M": "Allure Homme · Chanel", "160M": "Burberry for Men · Burberry",
+  "033M": "Black Code · Armani", "037M": "Bvlgari Man · Bvlgari", "038M": "Bleu de Chanel · Chanel", "048M": "Allure Homme · Chanel", "160M": "Burberry for Men · Burberry",
   "052M": "Pasha · Cartier", "061M": "Invictus · Paco Rabanne", "062M": "Intenso · D&G", "157M": "The Scent · Hugo Boss", "069M": "Acqua di Sale · Profumum Roma",
   "079M": "MYSLF · YSL", "084M": "Dylan Blue · Versace", "086M": "Legend · Montblanc", "087M": "Wanted · Azzaro", "088M": "Man in Black · Bvlgari",
   "091M": "Chrome · Azzaro", "140M": "Eros · Versace", "147M": "Bottled Absolu · Hugo Boss", "162M": "Born in Roma Intense · Valentino",
@@ -120,40 +120,26 @@ PARFUMS.forEach((p) => {
 // Best-sellers affichés en haut du site : "p:" + référence parfum, ou "s:" + référence soin.
 const BEST_SELLERS = ["p:006W", "p:001M", "p:007W", "p:002M", "p:055W", "p:118U", "s:SBM001", "s:CR17B"];
 
-// Familles olfactives (indicatives, déduites du parfum d'inspiration — à corriger si besoin).
-// Florale · Fruitée · Gourmande · Orientale · Boisée · Fraîche
+// Les 10 familles olfactives du catalogue AW (feuille « Familles » du classeur).
 const FAMILLES_OLFACTIVES = {
-  Florale:   { texte: "Rose, jasmin, fleur d'oranger : l'élégance des bouquets.", couleur: "#e6b8c8" },
-  Fruitée:   { texte: "Poire, cassis, pêche : des sillages pétillants et joyeux.", couleur: "#f0b9a0" },
-  Gourmande: { texte: "Vanille, praline, café : des notes douces et addictives.", couleur: "#d9b48f" },
-  Orientale: { texte: "Ambre, épices, encens : chaleur et caractère.", couleur: "#c99a7a" },
-  Boisée:    { texte: "Cèdre, vétiver, oud, cuir : profondeur et élégance.", couleur: "#a89280" },
-  Fraîche:   { texte: "Agrumes, notes marines, aromatiques : la fraîcheur au quotidien.", couleur: "#a9c7cf" }
+  "Florale":              { texte: "Rose, jasmin, tubéreuse, iris : l'élégance des bouquets.", couleur: "#e6b8c8" },
+  "Orientale / Ambrée":   { texte: "Ambre, vanille, épices, encens : chaleur et caractère.", couleur: "#c99a7a" },
+  "Boisée":               { texte: "Cèdre, santal, vétiver, oud : profondeur et élégance.", couleur: "#a89280" },
+  "Gourmande":            { texte: "Vanille, praliné, café, caramel : des notes douces et addictives.", couleur: "#d9b48f" },
+  "Aromatique / Fougère": { texte: "Lavande, menthe, sauge : la fraîcheur des herbes.", couleur: "#a9bfa0" },
+  "Aquatique / Marine":   { texte: "Notes marines, sel, algues : l'air du large.", couleur: "#a9c7cf" },
+  "Chyprée":              { texte: "Bergamote, patchouli, mousse : un classique chic et contrasté.", couleur: "#b7a3b8" },
+  "Fruitée":              { texte: "Pêche, poire, cassis, ananas : des sillages pétillants.", couleur: "#f0b9a0" },
+  "Hespéridée (agrumes)": { texte: "Citron, bergamote, mandarine : l'éclat des agrumes.", couleur: "#ead48a" },
+  "Cuirée":               { texte: "Cuir, daim, tonka : intense et sensuel.", couleur: "#8e7366" }
 };
-const FAMILLE_PAR_REF = {
-  "006W": "Orientale", "007W": "Florale", "010W": "Orientale", "011W": "Fraîche", "151W": "Orientale", "014W": "Orientale",
-  "019W": "Florale", "023W": "Gourmande", "024W": "Florale", "025W": "Florale", "026W": "Florale", "027W": "Florale",
-  "028W": "Gourmande", "029W": "Fraîche", "039W": "Fruitée", "040W": "Orientale", "153W": "Florale", "042W": "Gourmande",
-  "154W": "Florale", "047W": "Orientale", "049W": "Florale", "051W": "Florale", "053W": "Florale", "055W": "Gourmande",
-  "056W": "Orientale", "057W": "Florale", "156W": "Fruitée", "064W": "Orientale", "067W": "Orientale", "070W": "Orientale",
-  "071W": "Florale", "076W": "Fraîche", "158W": "Florale", "080W": "Fruitée", "081W": "Orientale", "082W": "Florale",
-  "085W": "Florale", "089W": "Fruitée", "090W": "Gourmande", "159W": "Fruitée", "096W": "Florale", "097W": "Gourmande",
-  "098W": "Florale", "115W": "Florale", "116W": "Gourmande", "119W": "Gourmande", "120W": "Gourmande", "121W": "Florale",
-  "133W": "Florale", "145W": "Gourmande", "148W": "Gourmande", "161W": "Gourmande",
-  "001M": "Orientale", "002M": "Fraîche", "003M": "Boisée", "004M": "Orientale", "150M": "Fraîche", "012M": "Fraîche",
-  "015M": "Fraîche", "016M": "Orientale", "152M": "Boisée", "018M": "Boisée", "020M": "Orientale", "021M": "Fraîche",
-  "022M": "Boisée", "030M": "Orientale", "032M": "Orientale", "033M": "Orientale", "037M": "Boisée", "038M": "Boisée",
-  "048M": "Orientale", "160M": "Boisée", "052M": "Fraîche", "061M": "Fraîche", "062M": "Boisée", "157M": "Orientale",
-  "069M": "Fraîche", "079M": "Boisée", "084M": "Fraîche", "086M": "Fraîche", "087M": "Orientale", "088M": "Orientale",
-  "091M": "Fraîche", "140M": "Orientale", "147M": "Boisée", "162M": "Orientale",
-  "155U": "Fraîche", "054U": "Orientale", "072U": "Boisée", "100U": "Boisée", "105U": "Gourmande",
-  "093W": "Fruitée", "122W": "Florale", "131W": "Gourmande", "132W": "Florale", "163W": "Florale",
-  "068M": "Fruitée", "094M": "Fraîche", "113M": "Fraîche", "136M": "Boisée", "164M": "Boisée",
-  "044U": "Fraîche", "073U": "Boisée", "099U": "Fraîche", "110U": "Fruitée", "114U": "Boisée", "135U": "Boisée", "142U": "Boisée",
-  "109W": "Florale", "123W": "Florale", "074M": "Boisée", "075M": "Orientale",
-  "101U": "Orientale", "102U": "Orientale", "106U": "Boisée", "111U": "Gourmande", "112U": "Fraîche", "117U": "Orientale",
-  "118U": "Orientale", "125U": "Fraîche", "126U": "Florale", "127U": "Boisée", "128U": "Gourmande", "129U": "Fruitée",
-  "130U": "Fraîche", "134U": "Fruitée", "137U": "Orientale", "139U": "Orientale", "143U": "Gourmande", "144U": "Gourmande",
-  "MULTIVERSE": "Boisée", "ASTRAL24": "Fruitée", "NADIR": "Orientale", "IMPERATRIX": "Fruitée"
-};
-PARFUMS.forEach((p) => { if (FAMILLE_PAR_REF[p.ref]) p.familleOlf = FAMILLE_PAR_REF[p.ref]; });
+
+// Profils olfactifs (famille, facettes, notes) importés du classeur : voir assets/js/profils.js.
+PARFUMS.forEach((p) => {
+  const pr = PROFILS[p.ref];
+  if (!pr) return;
+  p.familleOlf = pr.famille;
+  p.facettes = pr.facettes;
+  p.notesPrincipales = pr.notes;
+  if (p.gamme === "creation" && pr.genre) p.genre = pr.genre;
+});

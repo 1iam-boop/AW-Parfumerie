@@ -158,7 +158,8 @@
       (p.ref15 ? ligne("15 ml", AFFICHER_PRIX ? euros(p.prix15) : "Disponible", true) : "");
     montrer('<div class="modal-visual' + (p.image ? ' has-photo' : '') + '" style="--tint:' + t + '">' + photo(p, "flacon", t) + '</div>' +
       '<span class="card-cat g-' + p.genre + '">' + echapper(p.genre) + ' · ' + echapper(g.nom) + '</span>' +
-      '<h3 id="modalTitle">' + echapper(p.nom) + '</h3><dl>' + ligne("Famille", p.famille) + ligne("Famille olfactive", familleDe(p)) + ligne("Inspiration", p.inspiration) + formats + '</dl>' +
+      '<h3 id="modalTitle">' + echapper(p.nom) + '</h3><dl>' + ligne("Profil", p.famille) + ligne("Famille olfactive", familleDe(p)) + ligne("Facettes", p.facettes) +
+      ligne("Notes principales", (p.notesPrincipales || []).join(", ")) + ligne("Inspiration", p.inspiration) + formats + '</dl>' +
       '<div class="add-row"><button class="btn btn-plum btn-add" data-add="p:' + i + ':' + p.grand + '">Ajouter ' + p.grand + '</button>' +
       (p.ref15 ? '<button class="btn btn-line btn-add" data-add="p:' + i + ':15 ml">Ajouter 15 ml</button>' : '') + '</div>' +
       '<p class="modal-ref">Référence ' + echapper(p.ref) + (p.ref15 ? ' · 15 ml : ' + echapper(p.ref15) : '') +
@@ -186,12 +187,14 @@
   });
 
   // ——— Recherche directe (icône loupe) : nom ou inspiration ———
-  const INDEX = PARFUMS.map((p, i) => ({ type: "p", i, nom: p.nom, meta: "Parfum " + p.genre.toLowerCase() + " · " + GAMMES[p.gamme].nom, inspiration: p.inspiration, ref: p.ref + " " + (p.ref15 || "") }))
+  const INDEX = PARFUMS.map((p, i) => ({ type: "p", i, nom: p.nom, meta: "Parfum " + p.genre.toLowerCase() + " · " + GAMMES[p.gamme].nom, inspiration: p.inspiration, ref: p.ref + " " + (p.ref15 || ""), notes: (p.notesPrincipales || []).join(" ") }))
     .concat(PRODUITS.map((p, i) => ({ type: "s", i, nom: p.nom, meta: UNIVERS[p.univers].nom + " · " + p.rubrique, inspiration: p.inspiration, ref: p.ref })));
-  INDEX.forEach((x) => { x.cleNom = sansAccent(x.nom); x.cleInsp = sansAccent(x.inspiration || ""); x.cleRef = sansAccent(x.ref); });
+  INDEX.forEach((x) => { x.cleNom = sansAccent(x.nom); x.cleInsp = sansAccent(x.inspiration || ""); x.cleRef = sansAccent(x.ref); x.cleNotes = sansAccent(x.notes || ""); });
   const finder = $("#finder"), fList = $("#finderList"), panel = $("#searchPanel"), searchBtn = $("#searchBtn");
   let resultats = [], choisi = 0;
 
+  // Une note correspond si un de ses mots commence par la recherche (« oud » ne trouve pas « poudrées »).
+  const contientNote = (x, q) => (" " + x.cleNotes).includes(" " + q);
   function chercher(q) {
     q = sansAccent(q.trim());
     if (q.length < 2) return [];
@@ -203,9 +206,10 @@
       if (insp.startsWith(q)) return 3;
       if (x.cleNom.includes(q)) return 4;
       if (x.cleInsp.includes(q)) return 5;
-      return x.cleRef.includes(q) ? 6 : 9;
+      if (x.cleRef.includes(q)) return 6;
+      return contientNote(x, q) ? 7 : 9;
     };
-    return INDEX.map((x) => [score(x), x]).filter(([s]) => s < 9).sort((a, b) => a[0] - b[0] || (a[1].type === "p" ? -1 : 1)).slice(0, 8).map(([, x]) => x);
+    return INDEX.map((x) => [score(x), x]).filter(([s]) => s < 9).sort((a, b) => a[0] - b[0] || (a[1].type === "p" ? -1 : 1)).slice(0, 10).map(([, x]) => x);
   }
   function montrerResultats() {
     resultats = chercher(finder.value);
@@ -213,7 +217,8 @@
     if (finder.value.trim().length < 2) { fList.hidden = true; return; }
     fList.innerHTML = resultats.length ? resultats.map((x, k) =>
       '<li role="option" data-k="' + k + '" aria-selected="' + (k === 0) + '"><span class="f-name">' + echapper(x.nom) + '</span>' +
-      '<span class="f-meta">' + echapper(x.meta) + (x.inspiration ? ' · inspiration <b>' + echapper(x.inspiration) + '</b>' : '') + '</span></li>'
+      '<span class="f-meta">' + echapper(x.meta) + (x.inspiration ? ' · inspiration <b>' + echapper(x.inspiration) + '</b>' : '') +
+      (x.cleNotes && contientNote(x, sansAccent(finder.value.trim())) && !x.cleNom.includes(sansAccent(finder.value.trim())) ? ' · contient <b>' + echapper(finder.value.trim()) + '</b>' : '') + '</span></li>'
     ).join("") : '<li class="finder-empty">Aucun produit trouvé. Essayez un autre nom ou une autre inspiration.</li>';
     fList.hidden = false;
   }
@@ -344,45 +349,7 @@
     if (!b) return;
     const nom = b.dataset.famille;
     montrer('<span class="card-cat">Famille olfactive</span><h3 id="modalTitle">' + nom + '</h3><p class="modal-text">' + echapper(FAMILLES_OLFACTIVES[nom].texte) +
-      ' Familles indicatives, déduites du parfum d\'inspiration.</p>' + listeParGenre(parfumsDeFamille(nom)));
-  });
-
-  // ——— Test « Trouver mon parfum » (3 questions) ———
-  const QUESTIONS = [
-    { cle: "genre", titre: "Pour qui est ce parfum ?", choix: [["Femme", "Pour elle"], ["Homme", "Pour lui"], ["Mixte", "À partager"], ["", "Peu importe"]] },
-    { cle: "famille", titre: "Quelle ambiance vous attire ?", choix: Object.entries(FAMILLES_OLFACTIVES).map(([n, f]) => [n, n, f.texte]).concat([["", "Je ne sais pas"]]) },
-    { cle: "gamme", titre: "Quel budget pour le grand flacon ?", choix: [["classique", "35 € les 70 ml", "Gamme Classiques"], ["luxe", "45 à 57 € les 70 ml", "Gamme Luxe"], ["luxury", "52 à 65 € les 50 ml", "Gamme Luxury"], ["", "Peu importe"]] }
-  ];
-  let reponses = {};
-  function question(k) {
-    const q = QUESTIONS[k];
-    montrer('<span class="card-cat">Trouver mon parfum · question ' + (k + 1) + ' sur 3</span><h3 id="modalTitle">' + q.titre + '</h3>' +
-      '<div class="quiz-options">' + q.choix.map(([v, t, d]) => '<button class="quiz-opt" data-k="' + k + '" data-v="' + v + '"><strong>' + t + '</strong>' + (d ? '<span>' + echapper(d) + '</span>' : '') + '</button>').join("") + '</div>' +
-      (k ? '<button class="link-btn" data-retour="' + (k - 1) + '">← Question précédente</button>' : ''));
-  }
-  function resultatsQuiz() {
-    const genres = reponses.genre === "Femme" ? ["Femme", "Mixte"] : reponses.genre === "Homme" ? ["Homme", "Mixte"] : reponses.genre === "Mixte" ? ["Mixte"] : ["Femme", "Homme", "Mixte"];
-    const base = PARFUMS.filter((p) => genres.includes(p.genre) && p.gamme !== "enfant");
-    const essais = [
-      (p) => (!reponses.famille || familleDe(p) === reponses.famille) && (!reponses.gamme || p.gamme === reponses.gamme),
-      (p) => !reponses.famille || familleDe(p) === reponses.famille,
-      () => true
-    ];
-    let res = [], assoupli = false;
-    for (let k = 0; k < essais.length && res.length < 3; k++) { res = base.filter(essais[k]); assoupli = k > 0; }
-    res.sort((a, b) => (b.genre === reponses.genre) - (a.genre === reponses.genre));
-    montrer('<span class="card-cat">Trouver mon parfum · résultats</span><h3 id="modalTitle">Nos suggestions pour vous</h3>' +
-      '<p class="modal-text">' + (assoupli ? "Peu de parfums correspondent exactement : nous avons élargi la sélection. " : "") +
-      'Astuce : découvrez-les d\'abord en 15 ml.</p><ul class="p-list p-list-one">' + sansIds(res.slice(0, 8).map((p) => ligneParfum(p).replace("</button>",
-        (AFFICHER_PRIX && p.gamme !== "luxe" && p.gamme !== "luxury" && p.prix15 ? '<span class="p-price">dès ' + euros(p.prix15) + '</span>' : '') + "</button>")).join("")) + '</ul>' +
-      '<button class="link-btn" data-retour="0">Recommencer le test</button>');
-  }
-  document.querySelectorAll("[data-quiz]").forEach((b) => b.addEventListener("click", () => { reponses = {}; question(0); }));
-  modal.addEventListener("click", (e) => {
-    const o = e.target.closest(".quiz-opt");
-    if (o) { const k = +o.dataset.k; reponses[QUESTIONS[k].cle] = o.dataset.v; return k < 2 ? question(k + 1) : resultatsQuiz(); }
-    const r = e.target.closest("[data-retour]");
-    if (r) { if (r.dataset.retour === "0") reponses = {}; question(+r.dataset.retour); }
+      '</p>' + listeParGenre(parfumsDeFamille(nom)));
   });
 
   // ——— Avis, histoire, FAQ, contact ———
@@ -439,4 +406,7 @@
 
   dessinerPanier();
   ouvrirDepuisAdresse();
+
+  // Fonctions partagées avec le test « Découvre ton parfum » (assets/js/quiz.js).
+  window.AW = { echapper, euros, photo, ouvrirParfum, ajouter };
 })();

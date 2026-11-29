@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AW Parfumerie</title>
-  <meta name="description" content="AW Parfumerie : plus de 140 parfums femme, homme et mixte en 70 ml et 15 ml, des soins et des parfums d'ambiance. Trouvez votre parfum en 3 questions." />
+  <meta name="description" content="AW Parfumerie : plus de 140 parfums femme, homme et mixte en 70 ml et 15 ml, des soins et des parfums d'ambiance. Découvre ton parfum en 10 questions." />
   <link rel="canonical" href="https://1iam-boop.github.io/Nextface/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AW Parfumerie" />
   <meta property="og:title" content="AW Parfumerie — parfums et soins" />
-  <meta property="og:description" content="Plus de 140 parfums dès 11,90 € le 15 ml. Trouvez votre parfum en 3 questions." />
+  <meta property="og:description" content="Plus de 140 parfums dès 11,90 € le 15 ml. Découvre ton parfum en 10 questions." />
   <meta property="og:url" content="https://1iam-boop.github.io/Nextface/" />
   <meta property="og:image" content="https://1iam-boop.github.io/Nextface/assets/img/partage.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -23,11 +23,12 @@
   <link rel="stylesheet" href="assets/css/vitrine.css" />
 </head>
 <body>
-  <a class="skip" href="#parfums">Aller aux parfums</a>
+  <a class="skip" href="#decouvrir">Aller au test</a>
 
   <header class="topbar">
-    <a href="#accueil" class="brand"><span class="script">AW</span> Parfumerie</a>
+    <a href="#decouvrir" class="brand"><span class="script">AW</span> Parfumerie</a>
     <nav class="nav" aria-label="Menu principal">
+      <a href="#decouvrir">Le test</a>
       <a href="#parfums">Parfums</a>
       <a href="#familles">Familles</a>
       <a href="#soins">Soins</a>
@@ -48,19 +49,32 @@
       </button>
     </div>
     <div class="search-panel" id="searchPanel" role="search" hidden>
-      <input type="search" id="finder" placeholder="Nom du produit ou inspiration (ex. Addiction, Opium…)" aria-label="Rechercher un produit par son nom ou son inspiration" autocomplete="off" aria-controls="finderList" />
+      <input type="search" id="finder" placeholder="Nom, inspiration ou note (ex. Addiction, Opium, vanille…)" aria-label="Rechercher un produit par son nom ou son inspiration" autocomplete="off" aria-controls="finderList" />
       <ul class="finder-list" id="finderList" role="listbox" hidden></ul>
     </div>
   </header>
 
   <main>
-    <section id="accueil" class="hero">
-      <h1 class="hero-title"><span class="script">AW</span><span class="hero-word">Parfumerie</span></h1>
-      <p class="hero-sub">Plus de 140 parfums femme, homme &amp; mixte, à tester en 15 ml ou à adopter en 70 ml.</p>
-      <div class="hero-cta">
-        <button class="btn btn-plum" data-quiz>Trouver mon parfum</button>
-        <a href="#parfums" class="btn btn-line">Voir tous les parfums</a>
+    <section id="decouvrir" class="hero quiz-hero">
+      <div class="quiz-intro" id="quizIntro">
+        <div class="intro-text">
+          <p class="intro-brand">Le test olfactif AW Parfumerie</p>
+          <h1 class="intro-title">Découvre <em>ton parfum</em></h1>
+          <p class="intro-sub">Dix questions sur tes goûts, tes envies et ton quotidien. Comme en boutique, on te conseille les parfums faits pour toi parmi plus de 140 fragrances.</p>
+          <div class="hero-cta">
+            <button class="btn btn-plum" data-quiz>Commencer le test</button>
+            <a href="#parfums" class="btn btn-line">Voir tous les parfums</a>
+          </div>
+          <ul class="intro-facts"><li>10 questions</li><li>2 minutes</li><li>Sans inscription</li></ul>
+        </div>
+        <div class="intro-visual" aria-hidden="true">
+          <img class="iv-side" src="assets/img/brume-sbm002.png" alt="" />
+          <img class="iv-main" src="assets/img/parfum-femme.png" alt="" />
+          <img class="iv-main" src="assets/img/parfum-homme-mixte.png" alt="" />
+          <img class="iv-side" src="assets/img/brume-sbm004.png" alt="" />
+        </div>
       </div>
+      <div class="quiz-app" id="quizApp" aria-live="polite" hidden></div>
       <ul class="trust" id="trust"></ul>
     </section>
 
@@ -68,14 +82,6 @@
       <h2 class="script section-title">Best-sellers</h2>
       <p class="lead-center">Les produits que nos clients préfèrent.</p>
       <div class="best-grid" id="bestGrid"></div>
-    </section>
-
-    <section class="quiz-band">
-      <div>
-        <h2 class="script">Vous hésitez ?</h2>
-        <p>Répondez à 3 questions et découvrez les parfums faits pour vous.</p>
-      </div>
-      <button class="btn btn-plum" data-quiz>Faire le test</button>
     </section>
 
     <section id="familles" class="section">
@@ -178,8 +184,10 @@
   </div>
 
   <script src="assets/js/config.js"></script>
+  <script src="assets/js/profils.js"></script>
   <script src="assets/js/parfums.js"></script>
   <script src="assets/js/produits.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/quiz.js"></script>
 </body>
 </html>
