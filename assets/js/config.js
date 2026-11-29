@@ -12,8 +12,8 @@ const CONFIG = {
   zone: "",               // ex. "Livraison en main propre à Paris et envoi partout en France"
 
   // Engagements affichés sous l'accueil
-  livraison: "",          // ex. "Envoi sous 48 h · 5,90 € · offert dès 60 €"
-  paiement: "",           // ex. "Virement, espèces ou Lydia à la livraison"
+  livraison: "À domicile, sous 1 semaine (5 jours ouvrés)",
+  paiement: "Carte bancaire ou espèces",
   delaiReponse: "",       // ex. "Réponse sous 24 h"
 
   // Notre histoire : un paragraphe par ligne du tableau

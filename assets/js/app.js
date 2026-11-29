@@ -365,7 +365,7 @@
     ["Quelle différence entre le 70 ml et le 15 ml ?", "C'est la même fragrance. Le 15 ml (11,90 € pour les Classiques) permet de découvrir un parfum ou de l'emporter partout ; le 70 ml (35 €) est le format à adopter."],
     ["Comment passer commande ?", "Ajoutez vos produits au panier, puis cliquez sur « Envoyer ma sélection par e-mail ». Nous vous recontactons pour confirmer la disponibilité, le paiement et la livraison."],
     ["Comment payer ?", CONFIG.paiement, "moyens de paiement acceptés"],
-    ["Quels sont les délais et frais de livraison ?", CONFIG.livraison, "délais, frais et zone de livraison"],
+    ["Comment suis-je livré, et en combien de temps ?", CONFIG.livraison, "mode et délai de livraison"],
     ["Combien de temps tient un parfum ?", "", "tenue moyenne des parfums sur la peau"],
     ["Que signifie « inspiration » ?", "Nos parfums sont créés en s'inspirant de fragrances célèbres : l'inspiration indique la senteur de référence. Ce ne sont ni des copies, ni des contrefaçons."],
     ["Puis-je retourner un produit ?", "Les parfums ouverts ne sont ni repris, ni échangés.", "conditions pour un produit non ouvert"],
