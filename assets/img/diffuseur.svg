@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260">
+<defs><linearGradient id="noir" x1="0" x2="1"><stop offset="0" stop-color="#060606"/><stop offset=".3" stop-color="#2e2e31"/><stop offset=".6" stop-color="#121214"/><stop offset="1" stop-color="#040404"/></linearGradient>
+<linearGradient id="boite" x1="0" x2="1"><stop offset="0" stop-color="#151516"/><stop offset=".45" stop-color="#262628"/><stop offset="1" stop-color="#0e0e0f"/></linearGradient><linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a7434"/><stop offset=".45" stop-color="#f0d08a"/><stop offset="1" stop-color="#a87b33"/></linearGradient>
+<radialGradient id="verre" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#eef0ee"/><stop offset="1" stop-color="#cfd3cf"/></radialGradient>
+<linearGradient id="huile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7b8"/><stop offset="1" stop-color="#e2c27a"/></linearGradient>
+<linearGradient id="liege" x1="0" x2="1"><stop offset="0" stop-color="#a9835a"/><stop offset=".5" stop-color="#d5b48a"/><stop offset="1" stop-color="#9d774f"/></linearGradient></defs>
+<rect x="78" y="100" width="70" height="112" rx="2" fill="url(#boite)"/><rect x="78" y="100" width="4.2" height="112" fill="#fff" opacity=".05"/>
+<g fill="url(#or)" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, 'Times New Roman', serif" font-style="italic">
+<text x="108.464" y="148.384" text-anchor="middle" font-size="25.2">C</text>
+<text x="118.04" y="150.904" text-anchor="middle" font-size="22.68">P</text></g><g fill="url(#or)" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, 'Times New Roman', serif" font-size="5.04" letter-spacing="0.756" text-anchor="middle">
+<text x="113.0" y="164.26">COOPERATIVA</text><text x="113.0" y="170.56">PROFUMIERI</text></g><g><rect x="45.2" y="169.12" width="13.600000000000001" height="10.2" rx="1.7000000000000002" fill="url(#liege)"/>
+<rect x="46.22" y="178.64" width="11.56" height="4.08" fill="#d9c6a0" opacity=".8"/>
+<rect x="43.84" y="177.96" width="16.32" height="6.800000000000001" rx="1.7000000000000002" fill="#eef0ee" stroke="#c9cec9" stroke-width=".8"/>
+<circle cx="52" cy="214" r="34" fill="url(#verre)"/>
+<clipPath id="bp"><circle cx="52" cy="214" r="34"/></clipPath>
+<g clip-path="url(#bp)"><rect x="18" y="187.48" width="68" height="68" fill="url(#huile)" opacity=".85"/>
+<rect x="18" y="186.8" width="68" height="1.36" fill="#fff" opacity=".6"/></g>
+<circle cx="52" cy="214" r="34" fill="none" stroke="#c9cec9" stroke-width="1.2"/>
+<ellipse cx="37.72" cy="201.08" rx="5.44" ry="11.56" fill="#fff" opacity=".5" transform="rotate(30 37.72 201.08)"/>
+<path d="M67.7 215.7 L66.1 217.9 L64.2 219.7 L64.7 222.2 L64.7 224.9 L62.1 225.8 L59.6 226.1 L58.5 228.4 L56.9 230.6 L54.2 229.8 L52.0 228.6 L49.8 229.8 L47.1 230.6 L45.5 228.4 L44.4 226.1 L41.9 225.8 L39.3 224.9 L39.3 222.2 L39.8 219.7 L37.9 217.9 L36.3 215.7 L37.9 213.5 L39.8 211.7 L39.3 209.2 L39.3 206.5 L41.9 205.6 L44.4 205.3 L45.5 203.0 L47.1 200.8 L49.8 201.6 L52.0 202.8 L54.2 201.6 L56.9 200.8 L58.5 203.0 L59.6 205.3 L62.1 205.6 L64.7 206.5 L64.7 209.2 L64.2 211.7 L66.1 213.5Z" fill="url(#or)" stroke="#7a5521" stroke-width=".6"/>
+<circle cx="52" cy="215.7" r="9.18" fill="#2a2016" opacity=".85"/>
+<g fill="url(#or)" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, 'Times New Roman', serif" font-style="italic">
+<text x="50.164" y="217.94400000000002" text-anchor="middle" font-size="10.2">C</text>
+<text x="54.04" y="218.964" text-anchor="middle" font-size="9.18">P</text></g></g>
+<rect x="258" y="62" width="92" height="150" rx="2" fill="url(#boite)"/><rect x="258" y="62" width="5.52" height="150" fill="#fff" opacity=".05"/>
+<g fill="url(#or)" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, 'Times New Roman', serif" font-style="italic">
+<text x="298.0384" y="126.5984" text-anchor="middle" font-size="33.12">C</text>
+<text x="310.624" y="129.9104" text-anchor="middle" font-size="29.808">P</text></g><g fill="url(#or)" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, 'Times New Roman', serif" font-size="6.624" letter-spacing="0.9935999999999999" text-anchor="middle">
+<text x="304.0" y="147.464">COOPERATIVA</text><text x="304.0" y="155.744">PROFUMIERI</text></g><g><rect x="212.4" y="136.64" width="19.200000000000003" height="14.399999999999999" rx="2.4000000000000004" fill="url(#liege)"/>
+<rect x="213.84" y="150.07999999999998" width="16.32" height="5.76" fill="#d9c6a0" opacity=".8"/>
+<rect x="210.48" y="149.12" width="23.04" height="9.600000000000001" rx="2.4000000000000004" fill="#eef0ee" stroke="#c9cec9" stroke-width=".8"/>
+<circle cx="222" cy="200" r="48" fill="url(#verre)"/>
+<clipPath id="bm"><circle cx="222" cy="200" r="48"/></clipPath>
+<g clip-path="url(#bm)"><rect x="174" y="162.56" width="96" height="96" fill="url(#huile)" opacity=".85"/>
+<rect x="174" y="161.6" width="96" height="1.92" fill="#fff" opacity=".6"/></g>
+<circle cx="222" cy="200" r="48" fill="none" stroke="#c9cec9" stroke-width="1.2"/>
+<ellipse cx="201.84" cy="181.76" rx="7.68" ry="16.32" fill="#fff" opacity=".5" transform="rotate(30 201.84 181.76)"/>
+<path d="M244.2 202.4 L241.9 205.6 L239.3 208.0 L240.0 211.6 L239.9 215.4 L236.3 216.7 L232.7 217.1 L231.2 220.4 L228.9 223.5 L225.2 222.3 L222.0 220.5 L218.8 222.3 L215.1 223.5 L212.8 220.4 L211.3 217.1 L207.7 216.7 L204.1 215.4 L204.0 211.6 L204.7 208.0 L202.1 205.6 L199.8 202.4 L202.1 199.2 L204.7 196.8 L204.0 193.2 L204.1 189.4 L207.7 188.1 L211.3 187.7 L212.8 184.4 L215.1 181.3 L218.8 182.5 L222.0 184.3 L225.2 182.5 L228.9 181.3 L231.2 184.4 L232.7 187.7 L236.3 188.1 L239.9 189.4 L240.0 193.2 L239.3 196.8 L241.9 199.2Z" fill="url(#or)" stroke="#7a5521" stroke-width=".6"/>
+<circle cx="222" cy="202.4" r="12.96" fill="#2a2016" opacity=".85"/>
+<g fill="url(#or)" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, 'Times New Roman', serif" font-style="italic">
+<text x="219.408" y="205.568" text-anchor="middle" font-size="14.399999999999999">C</text>
+<text x="224.88" y="207.008" text-anchor="middle" font-size="12.959999999999999">P</text></g></g>
+<rect x="456" y="12" width="102" height="200" rx="2" fill="url(#boite)"/><rect x="456" y="12" width="6.12" height="200" fill="#fff" opacity=".05"/>
+<g fill="url(#or)" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, 'Times New Roman', serif" font-style="italic">
+<text x="500.3904" y="95.7504" text-anchor="middle" font-size="36.72">C</text>
+<text x="514.344" y="99.4224" text-anchor="middle" font-size="33.048">P</text></g><g fill="url(#or)" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, 'Times New Roman', serif" font-size="7.344" letter-spacing="1.1016" text-anchor="middle">
+<text x="507.0" y="118.884">COOPERATIVA</text><text x="507.0" y="128.064">PROFUMIERI</text></g><g><rect x="407.6" y="104.16" width="24.8" height="18.599999999999998" rx="3.1" fill="url(#liege)"/>
+<rect x="409.46" y="121.52" width="21.080000000000002" height="7.4399999999999995" fill="#d9c6a0" opacity=".8"/>
+<rect x="405.12" y="120.28" width="29.759999999999998" height="12.4" rx="3.1" fill="#eef0ee" stroke="#c9cec9" stroke-width=".8"/>
+<circle cx="420" cy="186" r="62" fill="url(#verre)"/>
+<clipPath id="bg"><circle cx="420" cy="186" r="62"/></clipPath>
+<g clip-path="url(#bg)"><rect x="358" y="137.64" width="124" height="124" fill="url(#huile)" opacity=".85"/>
+<rect x="358" y="136.4" width="124" height="2.48" fill="#fff" opacity=".6"/></g>
+<circle cx="420" cy="186" r="62" fill="none" stroke="#c9cec9" stroke-width="1.2"/>
+<ellipse cx="393.96" cy="162.44" rx="9.92" ry="21.080000000000002" fill="#fff" opacity=".5" transform="rotate(30 393.96 162.44)"/>
+<path d="M448.6 189.1 L445.7 193.2 L442.3 196.3 L443.2 200.9 L443.2 205.9 L438.4 207.5 L433.8 208.1 L431.8 212.3 L428.9 216.3 L424.1 214.8 L420.0 212.5 L415.9 214.8 L411.1 216.3 L408.2 212.3 L406.2 208.1 L401.6 207.5 L396.8 205.9 L396.8 200.9 L397.7 196.3 L394.3 193.2 L391.4 189.1 L394.3 185.0 L397.7 181.9 L396.8 177.3 L396.8 172.3 L401.6 170.7 L406.2 170.1 L408.2 165.9 L411.1 161.9 L415.9 163.4 L420.0 165.7 L424.1 163.4 L428.9 161.9 L431.8 165.9 L433.8 170.1 L438.4 170.7 L443.2 172.3 L443.2 177.3 L442.3 181.9 L445.7 185.0Z" fill="url(#or)" stroke="#7a5521" stroke-width=".6"/>
+<circle cx="420" cy="189.1" r="16.740000000000002" fill="#2a2016" opacity=".85"/>
+<g fill="url(#or)" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, 'Times New Roman', serif" font-style="italic">
+<text x="416.652" y="193.192" text-anchor="middle" font-size="18.599999999999998">C</text>
+<text x="423.72" y="195.05200000000002" text-anchor="middle" font-size="16.74">P</text></g></g>
+</svg>

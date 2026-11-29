@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320" width="300" height="320">
+<defs><linearGradient id="noir" x1="0" x2="1"><stop offset="0" stop-color="#060606"/><stop offset=".3" stop-color="#2e2e31"/><stop offset=".6" stop-color="#121214"/><stop offset="1" stop-color="#040404"/></linearGradient>
+<linearGradient id="boite" x1="0" x2="1"><stop offset="0" stop-color="#151516"/><stop offset=".45" stop-color="#262628"/><stop offset="1" stop-color="#0e0e0f"/></linearGradient><linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a7434"/><stop offset=".45" stop-color="#f0d08a"/><stop offset="1" stop-color="#a87b33"/></linearGradient></defs>
+<rect x="168" y="8" width="118" height="304" rx="3" fill="url(#boite)"/><rect x="168" y="8" width="7" height="304" fill="#fff" opacity=".05"/>
+<g fill="url(#or)" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, 'Times New Roman', serif" font-style="italic">
+<text x="217.64" y="151.64" text-anchor="middle" font-size="52">C</text>
+<text x="237.4" y="156.84" text-anchor="middle" font-size="46.800000000000004">P</text></g><g fill="url(#or)" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, 'Times New Roman', serif" font-size="10.4" letter-spacing="1.56" text-anchor="middle">
+<text x="227" y="184.4">COOPERATIVA</text><text x="227" y="197.4">PROFUMIERI</text></g>
+<path d="M40 150q0-22 22-28h62q22 6 22 28v150q0 12-12 12H52q-12 0-12-12z" fill="url(#noir)"/>
+<rect x="52" y="150" width="9" height="150" rx="4" fill="#fff" opacity=".1"/>
+<rect x="76" y="96" width="34" height="26" rx="3" fill="#151516"/>
+<path d="M66 96V70q0-14 14-16h52l14 8-6 8h-26v26z" fill="#1c1c1e"/><path d="M146 62l22 4-4 8-18-4z" fill="#111"/>
+<path d="M88 96c-2 14-8 26-18 34l-6-4c8-8 12-18 12-30z" fill="#141415"/>
+<g fill="url(#or)" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, 'Times New Roman', serif" font-style="italic">
+<text x="87.6" y="214.6" text-anchor="middle" font-size="30">C</text>
+<text x="99.0" y="217.6" text-anchor="middle" font-size="27.0">P</text></g>
+<text x="93" y="238" text-anchor="middle" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, 'Times New Roman', serif" font-size="6" letter-spacing="1.2" fill="url(#or)">SPRAY D'AMBIANCE</text>
+</svg>

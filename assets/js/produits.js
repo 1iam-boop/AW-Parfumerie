@@ -273,7 +273,7 @@ PRODUITS.forEach((p) => { if (INSPIRATIONS_SOINS[p.ref]) p.inspiration = INSPIRA
 
 // Photos des produits (dossier assets/img)
 PRODUITS.forEach((p) => {
-  if (/^SBM00[1-5]$/.test(p.ref)) p.image = "assets/img/brume-" + p.ref.toLowerCase() + ".png";
-  if (p.rubrique === "Diffuseurs d'ambiance") p.image = "assets/img/diffuseur.png";
-  if (p.rubrique === "Sprays d'ambiance") p.image = "assets/img/spray-ambiance.png";
+  if (/^SBM00[1-5]$/.test(p.ref)) p.image = "assets/img/brume-" + p.ref.toLowerCase() + ".svg";
+  if (p.rubrique === "Diffuseurs d'ambiance") p.image = "assets/img/diffuseur.svg";
+  if (p.rubrique === "Sprays d'ambiance") p.image = "assets/img/spray-ambiance.svg";
 });
